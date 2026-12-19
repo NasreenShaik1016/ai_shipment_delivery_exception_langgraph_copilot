@@ -1,0 +1,32 @@
+[project]
+name = "delivery-copilot"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.8",
+  "pydantic-settings>=2.4",
+  "python-dotenv",
+  "langgraph",
+  "langchain-core",
+  "langchain-openai",
+  "langchain-text-splitters",
+  "chromadb",
+  "sentence-transformers",
+  "pypdf>=5.4",
+  "rank-bm25",
+  "mcp>=1.2",
+]
+
+[project.optional-dependencies]
+api = ["fastapi", "uvicorn[standard]"]
+dev = ["pytest", "ruff"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
